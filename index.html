@@ -1,674 +1,379 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
 <title>Jogo da Sorte — Demonstração</title>
-<meta name="description" content="Jogo da Sorte: experimente a máquina de bichinhos com créditos virtuais gratuitos, sem valor monetário.">
+<meta name="description" content="Jogo de bichinhos com créditos fictícios gratuitos. Simulação sem pagamentos ou saques reais.">
 
 <style>
-*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-:root{
-  --ouro:#f6c945;--ouro2:#b98616;--verde:#12b76a;--vermelho:#e5484d;
-  --bg:#08090d;--card:#12141c;--card2:#1a1d29;--linha:#242838;--txt:#eef1f7;--sub:#8d94a8;
-}
-html,body{height:100%}
-body{
-  background:radial-gradient(1200px 600px at 50% -10%,#1d2033 0%,var(--bg) 55%) fixed,var(--bg);
-  color:var(--txt);font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
-  min-height:100%;overflow-x:hidden;
-}
-.wrap{max-width:520px;margin:0 auto;padding:16px 14px 40px}
+.caixa{max-width:520px;margin:0 auto;padding:16px}
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--g:#0b3d2e;--g2:#0f5741;--ou:#f4c33b;--ou2:#c99a12;--tx:#eaf6ef;--rd:#c0392b;--cd:#123}
+body{background:radial-gradient(circle at 50% 0%,#12523c,#062019 70%);color:var(--tx);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;min-height:100vh;-webkit-tap-highlight-color:transparent}
+.wrap{max-width:520px;margin:0 auto;padding:14px}
 .hide{display:none!important}
-.btn{
-  display:block;width:100%;border:0;border-radius:12px;padding:15px;font-size:16px;font-weight:800;
-  cursor:pointer;font-family:inherit;transition:transform .08s,filter .15s;
-}
-.btn:active{transform:scale(.985)}
-.btn-ouro{background:linear-gradient(180deg,#ffd75e,#d99b13);color:#20180a;box-shadow:0 6px 18px rgba(246,201,69,.28)}
-.btn-ouro:disabled{filter:grayscale(.6);opacity:.55;box-shadow:none}
-.btn-verde{background:linear-gradient(180deg,#1ed67c,#0a9d58);color:#04220f;box-shadow:0 6px 18px rgba(18,183,106,.28)}
-.btn-ghost{background:transparent;border:1px solid var(--linha);color:var(--sub);font-weight:700;font-size:14px;padding:11px}
-.marca{text-align:center;font-weight:900;letter-spacing:.14em;font-size:13px;color:var(--ouro);text-transform:uppercase}
-.marca span{color:var(--sub);letter-spacing:.05em;font-weight:700}
-
-/* ===== LANDING ===== */
-#landing{padding-top:26px;text-align:center}
-.selo{
-  display:inline-block;background:rgba(229,72,77,.14);border:1px solid rgba(229,72,77,.45);
-  color:#ff8b8f;font-size:10.5px;font-weight:800;letter-spacing:.1em;padding:6px 11px;border-radius:99px;
-  text-transform:uppercase;margin-bottom:16px;
-}
-h1.tit{
-  font-size:34px;line-height:.98;font-weight:900;letter-spacing:-.02em;text-transform:uppercase;
-  background:linear-gradient(180deg,#fff,#f6c945 55%,#a9741b);-webkit-background-clip:text;background-clip:text;
-  -webkit-text-fill-color:transparent;margin-bottom:10px;
-}
-.h10{font-size:15px;font-weight:900;color:var(--ouro);letter-spacing:.02em;margin-bottom:14px}
-.sub{font-size:13.5px;color:var(--sub);line-height:1.55;margin-bottom:18px}
-.promo{
-  background:linear-gradient(135deg,#1b2213,#131a10);border:1px solid rgba(18,183,106,.5);
-  border-radius:14px;padding:15px;margin-bottom:16px;
-}
-.promo b{color:#4ce08e;font-size:15px;display:block;margin-bottom:4px}
-.promo p{font-size:12px;color:#9dc4ab;line-height:1.5}
-.box{background:var(--card);border:1px solid var(--linha);border-radius:14px;padding:16px;margin-bottom:14px;text-align:left}
-.box h3{font-size:13px;text-transform:uppercase;letter-spacing:.08em;color:var(--ouro);margin-bottom:12px}
-.passo{display:flex;gap:10px;margin-bottom:11px;align-items:flex-start}
-.passo:last-child{margin:0}
-.pnum{
-  flex:0 0 22px;height:22px;border-radius:6px;background:var(--card2);border:1px solid var(--linha);
-  color:var(--ouro);font-size:11px;font-weight:900;display:flex;align-items:center;justify-content:center;
-}
-.passo p{font-size:12.5px;color:#c2c8d6;line-height:1.5}
-.aviso{font-size:11px;color:#6c7385;line-height:1.6;text-align:center;margin-top:14px}
-
-/* ===== DEPÓSITO ===== */
-.telaTop{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}
-h2{font-size:21px;font-weight:900;margin-bottom:6px}
-.dica{font-size:12.5px;color:var(--sub);margin-bottom:16px;line-height:1.5}
-.pacs{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-bottom:14px}
-.pac{
-  background:var(--card);border:1.5px solid var(--linha);border-radius:12px;padding:14px 8px;text-align:center;
-  cursor:pointer;transition:.15s;position:relative;
-}
-.pac .v{font-size:20px;font-weight:900;color:#fff}
-.pac .b{font-size:10.5px;color:var(--verde);font-weight:800;margin-top:3px}
-.pac.on{border-color:var(--ouro);background:linear-gradient(180deg,#221c0c,#151207);box-shadow:0 0 0 3px rgba(246,201,69,.12)}
-.mult{display:flex;gap:8px;margin-bottom:16px}
-.mult button{
-  flex:1;background:var(--card);border:1.5px solid var(--linha);color:var(--sub);border-radius:10px;
-  padding:11px;font-weight:900;font-size:14px;cursor:pointer;font-family:inherit;transition:.15s;
-}
-.mult button.on{border-color:var(--verde);color:#fff;background:rgba(18,183,106,.12)}
-.totalBox{background:var(--card2);border:1px dashed var(--linha);border-radius:12px;padding:14px;text-align:center;margin-bottom:14px}
-.totalBox .l{font-size:11px;color:var(--sub);text-transform:uppercase;letter-spacing:.08em}
-.totalBox .v{font-size:30px;font-weight:900;color:var(--ouro);line-height:1.1}
-.bonTs{font-size:11px;color:var(--verde);font-weight:700;margin-top:3px}
-.campo{width:100%;background:#0c0e14;border:1.5px solid var(--linha);border-radius:11px;padding:14px;color:#fff;font-size:15px;font-family:inherit;letter-spacing:.06em;text-transform:uppercase}
-.campo:focus{outline:0;border-color:var(--ouro)}
-.campo::placeholder{color:#4d5468;text-transform:none;letter-spacing:0}
-.erro{font-size:12px;color:#ff8b8f;margin-top:8px;font-weight:700}
-.ok{font-size:12px;color:#4ce08e;margin-top:8px;font-weight:700}
-.linkWpp{display:block;text-align:center;font-size:12px;color:#8d94a8;margin-top:12px;text-decoration:underline}
-
-/* ===== JOGO ===== */
-#jogo{padding-top:12px}
-.topo{
-  display:flex;gap:8px;align-items:stretch;margin-bottom:12px;position:sticky;top:0;z-index:20;
-  background:linear-gradient(180deg,var(--bg) 70%,transparent);padding-bottom:8px;
-}
-.saldoBox{flex:1;background:var(--card);border:1px solid var(--linha);border-radius:11px;padding:9px 12px}
-.saldoBox .l{font-size:9.5px;color:var(--sub);text-transform:uppercase;letter-spacing:.1em}
-.saldoBox .v{font-size:20px;font-weight:900;color:var(--verde);line-height:1.15}
-.turboTag{font-size:9px;font-weight:900;color:#fff;background:var(--vermelho);padding:2px 6px;border-radius:4px;letter-spacing:.08em}
-.btnSacar{background:var(--card);border:1px solid var(--ouro);color:var(--ouro);border-radius:11px;padding:0 14px;font-weight:900;font-size:12px;cursor:pointer;font-family:inherit}
-
-.maquina{
-  background:linear-gradient(180deg,#15171f,#0c0e14);border:2px solid #2b2f42;border-radius:16px;
-  padding:10px;position:relative;overflow:hidden;
-}
-.maquina.turbo{border-color:rgba(229,72,77,.6);box-shadow:0 0 26px rgba(229,72,77,.16) inset}
-.barra{display:flex;justify-content:space-between;align-items:center;margin-bottom:9px}
-.barra .t{font-size:10px;font-weight:900;letter-spacing:.1em;color:var(--ouro);text-transform:uppercase}
-.barra .t.verm{color:#ff8b8f}
-.grid{display:grid;grid-template-columns:repeat(6,1fr);gap:5px}
-.casa{
-  aspect-ratio:1;background:radial-gradient(circle at 50% 30%,#232838,#14171f);border:1.5px solid #262b3a;
-  border-radius:9px;display:flex;align-items:center;justify-content:center;font-size:clamp(15px,4.6vw,23px);
-  transition:transform .1s,border-color .1s,background .1s;user-select:none;
-}
-.casa.girando{filter:blur(.4px);opacity:.85}
-.casa.win{
-  border-color:var(--ouro);background:radial-gradient(circle at 50% 30%,#4a3a10,#241b05);
-  transform:scale(1.06);box-shadow:0 0 12px rgba(246,201,69,.55);z-index:2;
-}
-.rodapeJogo{display:flex;gap:8px;margin-top:12px;align-items:stretch}
-.apostaCtl{flex:1;display:flex;align-items:center;background:var(--card);border:1px solid var(--linha);border-radius:11px;overflow:hidden}
-.apostaCtl button{background:transparent;border:0;color:var(--ouro);font-size:19px;font-weight:900;width:38px;height:46px;cursor:pointer;font-family:inherit}
-.apostaCtl .val{flex:1;text-align:center;font-weight:900;font-size:15px}
-.btnGirar{flex:1.4;background:linear-gradient(180deg,#ffd75e,#d99b13);border:0;border-radius:11px;color:#20180a;font-weight:900;font-size:16px;cursor:pointer;font-family:inherit;letter-spacing:.03em;text-transform:uppercase}
-.btnGirar:disabled{filter:grayscale(.55);opacity:.6}
-.btnAuto{flex:0 0 46px;background:var(--card);border:1px solid var(--linha);border-radius:11px;color:var(--sub);font-size:10px;font-weight:900;cursor:pointer;font-family:inherit}
-.btnAuto.on{border-color:var(--verde);color:var(--verde);background:rgba(18,183,106,.1)}
-.premioVivo{
-  position:absolute;left:50%;top:50%;transform:translate(-50%,-50%) scale(.6);opacity:0;
-  font-size:26px;font-weight:900;color:var(--ouro);text-shadow:0 2px 10px #000;pointer-events:none;z-index:30;
-  white-space:nowrap;
-}
-.premioVivo.on{animation:pop 1.5s ease-out forwards}
-@keyframes pop{
-  0%{opacity:0;transform:translate(-50%,-50%) scale(.6)}
-  25%{opacity:1;transform:translate(-50%,-50%) scale(1.08)}
-  70%{opacity:1;transform:translate(-50%,-62%) scale(1)}
-  100%{opacity:0;transform:translate(-50%,-90%) scale(.95)}
-}
-
-.secao{margin-top:20px}
-.secaoTit{font-size:11.5px;font-weight:900;text-transform:uppercase;letter-spacing:.1em;color:var(--ouro);margin-bottom:10px;display:flex;justify-content:space-between;align-items:center}
-.abTar{display:flex;gap:6px}
-.abTar button{background:var(--card);border:1px solid var(--linha);color:var(--sub);font-size:10px;font-weight:900;padding:5px 9px;border-radius:6px;cursor:pointer;font-family:inherit;letter-spacing:.05em}
-.abTar button.on{background:var(--ouro);color:#20180a;border-color:var(--ouro)}
-
-.tabPr{margin-bottom:0}
-.linPr{display:flex;align-items:center;gap:9px;background:var(--card);border:1px solid var(--linha);border-radius:9px;padding:8px 10px;margin-bottom:5px}
-.linPr .ic{font-size:19px}
-.linPr .nm{flex:1;font-size:12.5px;font-weight:700;color:#c2c8d6}
-.linPr .mm{display:flex;gap:5px}
-.pill{font-size:10.5px;font-weight:900;padding:3px 7px;border-radius:5px;background:#0d1017;border:1px solid var(--linha);color:var(--sub);min-width:44px;text-align:center}
-.pill.v{background:rgba(246,201,69,.12);border-color:rgba(246,201,69,.4);color:var(--ouro)}
-.pill.t3{background:rgba(229,72,77,.14);border-color:rgba(229,72,77,.45);color:#ff8b8f}
-
-.ganhadores{max-height:238px;overflow:hidden;position:relative;border-radius:11px;border:1px solid var(--linha);background:var(--card)}
-.linG{display:flex;align-items:center;gap:9px;padding:9px 11px;border-bottom:1px solid #1d2130;animation:entra .4s ease}
-@keyframes entra{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:none}}
-.av{width:28px;height:28px;border-radius:50%;background:#1c2130;border:1px solid var(--linha);display:flex;align-items:center;justify-content:center;font-size:15px;flex:0 0 28px}
-.linG .inf{flex:1;min-width:0}
-.linG .no{font-size:12.5px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.linG .ci{font-size:10px;color:var(--sub)}
-.linG .vl{font-size:13px;font-weight:900;color:var(--verde)}
-
-/* ===== TOASTS ===== */
-#toasts{position:fixed;left:10px;bottom:76px;z-index:900;display:flex;flex-direction:column;gap:8px;max-width:min(320px,88vw);pointer-events:none}
-.toast{
-  background:rgba(13,16,23,.97);border:1px solid var(--linha);border-left:3px solid var(--verde);
-  border-radius:10px;padding:9px 12px;display:flex;gap:9px;align-items:center;
-  box-shadow:0 8px 22px rgba(0,0,0,.5);animation:sobe .35s ease;font-size:12px;
-}
-@keyframes sobe{from{opacity:0;transform:translateX(-14px)}to{opacity:1;transform:none}}
-.toast .av{width:26px;height:26px;flex:0 0 26px;font-size:14px}
-.toast b{display:block;font-size:12px;color:#fff}
-.toast span{font-size:11px;color:var(--verde);font-weight:800}
-
-/* ===== MODAIS ===== */
-.telaCheia{
-  position:fixed;inset:0;background:rgba(4,5,8,.9);backdrop-filter:blur(6px);z-index:1000;
-  display:flex;align-items:flex-end;justify-content:center;padding:0;
-}
-@media(min-width:560px){.telaCheia{align-items:center;padding:20px}}
-.painel{
-  background:var(--card);border:1px solid var(--linha);border-radius:18px 18px 0 0;width:100%;max-width:480px;
-  padding:22px 18px 26px;max-height:92vh;overflow-y:auto;animation:sobePainel .28s ease;
-}
-@media(min-width:560px){.painel{border-radius:18px}}
-@keyframes sobePainel{from{transform:translateY(40px);opacity:0}to{transform:none;opacity:1}}
-.painel h3{font-size:19px;font-weight:900;margin-bottom:6px;text-align:center}
-.painel .desc{font-size:12.5px;color:var(--sub);text-align:center;line-height:1.55;margin-bottom:16px}
-.xTopo{position:absolute;right:14px;top:10px;background:transparent;border:0;color:var(--sub);font-size:24px;cursor:pointer;font-family:inherit}
-
-.grande{background:linear-gradient(180deg,#2a1508,#170c06 60%,#0d0805);border:2px solid rgba(246,201,69,.45);border-radius:18px;max-width:440px;width:100%;padding:26px 20px;text-align:center;position:relative;animation:sobePainel .3s ease}
-.grande .ico{font-size:44px;margin-bottom:8px;display:block}
-.grande h3{font-size:19px;font-weight:900;color:var(--ouro);margin-bottom:8px;text-transform:uppercase;letter-spacing:.02em}
-.grande p{font-size:13px;color:#c2c8d6;line-height:1.6;margin-bottom:14px}
-.grande .destaq{background:rgba(246,201,69,.1);border:1px dashed rgba(246,201,69,.4);border-radius:10px;padding:11px;font-size:12.5px;color:var(--ouro);font-weight:800;margin-bottom:16px}
-
-.final{text-align:center;font-size:10.5px;color:#5d6474;line-height:1.7;margin-top:26px;border-top:1px solid var(--linha);padding-top:14px}
-.demo-notice{text-align:center;background:#27200e;color:var(--ouro);padding:8px 9px;border:1px solid var(--linha);border-radius:8px;margin:8px 0 14px;font-size:12px;font-weight:800}.linG .loss{color:var(--vermelho)}
+.banner{background:linear-gradient(135deg,var(--ou),var(--ou2));color:#2a1c00;text-align:center;padding:10px;font-weight:900;font-size:13px;letter-spacing:.5px}
+.topo{display:flex;justify-content:space-between;align-items:center;padding:9px 14px;background:#08251c;border-bottom:1px solid #17553f;position:sticky;top:0;z-index:40}
+.logo{font-weight:900;font-size:15px;color:var(--ou);letter-spacing:.5px}
+.saldo{font-weight:900;font-size:17px;color:#7ef0b0}
+.hero{text-align:center;padding:26px 8px 8px}
+.hero h1{font-size:31px;line-height:1.05;font-weight:900;color:var(--ou);text-shadow:0 3px 0 #00000055;letter-spacing:-.5px}
+.hero h1 span{display:block;font-size:15px;color:#9fe6c2;letter-spacing:2px;margin-bottom:8px;text-shadow:none}
+.tigre-g{font-size:64px;margin:8px 0;animation:bo 3s ease-in-out infinite}
+@keyframes bo{0%,100%{transform:translateY(0) rotate(-3deg)}50%{transform:translateY(-9px) rotate(3deg)}}
+.promo{background:linear-gradient(135deg,#1a8f5f,#0d5c3d);border:2px dashed var(--ou);border-radius:14px;padding:14px;text-align:center;margin:14px 0}
+.promo b{color:var(--ou);font-size:21px;display:block}
+.promo small{display:block;margin-top:5px;color:#cdeed9;font-size:12px}
+.btn{display:block;width:100%;border:0;border-radius:12px;padding:15px;font-size:16px;font-weight:900;cursor:pointer;background:linear-gradient(135deg,var(--ou),var(--ou2));color:#2a1c00;transition:transform .08s}
+.btn:active{transform:scale(.97)}
+.btn.ghost{background:#0c3b2c;color:var(--tx);border:1px solid #1d6a4e}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.passos{margin:16px 0;background:#08281f;border-radius:12px;padding:13px;border:1px solid #164f3a}
+.passos p{font-size:13px;line-height:1.55;padding:6px 0 6px 26px;position:relative;color:#c3e6d2}
+.passos p:before{content:attr(data-n);position:absolute;left:0;top:5px;width:19px;height:19px;border-radius:50%;background:var(--ou);color:#2a1c00;font-weight:900;font-size:11px;display:flex;align-items:center;justify-content:center}
+.aviso{background:#08281f;border-left:3px solid var(--ou);padding:11px;border-radius:8px;font-size:11.5px;line-height:1.55;color:#a9d3bd;margin:12px 0}
+.packs{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:12px 0}
+.pack{background:#0b3b2c;border:2px solid #1d6a4e;border-radius:12px;padding:14px 8px;text-align:center;cursor:pointer;transition:.12s}
+.pack.on{border-color:var(--ou);background:#134f3a;box-shadow:0 0 0 2px #f4c33b55}
+.pack b{display:block;font-size:20px;color:var(--ou);font-weight:900}
+.pack small{font-size:10.5px;color:#8fc9a9;display:block;margin-top:3px}
+.mult{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:10px 0 14px}
+.mult button{background:#0b3b2c;border:2px solid #1d6a4e;color:var(--tx);border-radius:10px;padding:11px;font-weight:900;font-size:14px;cursor:pointer}
+.mult button.on{border-color:var(--ou);background:var(--ou);color:#2a1c00}
+.resumo{background:#0a3025;border:1px solid #1d6a4e;border-radius:12px;padding:12px;text-align:center;margin-bottom:12px}
+.resumo b{color:var(--ou);font-size:22px}
+label{display:block;font-size:12px;color:#9fcbb2;margin:10px 0 5px;font-weight:700}
+input{width:100%;padding:13px;border-radius:10px;border:1px solid #1d6a4e;background:#07211a;color:var(--tx);font-size:15px}
+input:focus{outline:2px solid var(--ou)}
+.grid{display:grid;grid-template-columns:repeat(6,1fr);gap:5px;background:#062018;padding:8px;border-radius:12px;border:2px solid #17553f;margin:12px 0}
+.cel{aspect-ratio:1;display:flex;align-items:center;justify-content:center;font-size:23px;background:#0a2c22;border-radius:7px;border:1px solid #15402f;transition:.1s}
+.cel.girando{opacity:.55}
+.cel.win{border-color:var(--ou);background:#1d6344;box-shadow:0 0 9px #f4c33b88}
+.apt{display:flex;gap:7px;margin:10px 0}
+.apt input{flex:1;text-align:center;padding:11px;font-weight:900;font-size:15px}
+.apt button{width:44px;background:#0b3b2c;border:1px solid #1d6a4e;color:var(--tx);border-radius:10px;font-size:17px;cursor:pointer}
+.aposta-l{display:flex;justify-content:space-between;font-size:11px;color:#8fc9a9;margin-bottom:8px}
+.girar{font-size:19px;padding:17px}
+.linha{display:flex;gap:8px;margin-top:9px}
+.linha .btn{font-size:13px;padding:12px}
+.tab{width:100%;border-collapse:collapse;font-size:12.5px}
+.tab td{padding:7px 6px;border-bottom:1px solid #14402f}
+.tab tr:last-child td{border:0}
+.tab .em{font-size:19px}
+.tab .mult-p{color:var(--ou);font-weight:900;text-align:right;white-space:nowrap}
+.secao{background:#08281f;border:1px solid #164f3a;border-radius:12px;padding:11px;margin:12px 0}
+.secao h3{font-size:12px;text-transform:uppercase;letter-spacing:1px;color:var(--ou);margin-bottom:8px;display:flex;justify-content:space-between;align-items:center}
+.venc{font-size:11.5px;display:flex;flex-direction:column;gap:6px;max-height:172px;overflow:auto}
+.venc div{display:flex;align-items:center;gap:7px;background:#0b3327;padding:6px 8px;border-radius:8px}
+.venc span.av{font-size:16px}
+.venc span.nm{flex:1;color:#d5ecdf}
+.venc span.vl{color:#7ef0b0;font-weight:900}
+.venc span.hr{color:#5f8f76;font-size:10px}
+.marca{font-size:9.5px;color:#6d9f85;text-transform:none;letter-spacing:0}
+.toast{position:fixed;left:10px;bottom:10px;background:#0f5741;border:1px solid var(--ou);border-radius:12px;padding:9px 12px;display:flex;align-items:center;gap:9px;font-size:12px;box-shadow:0 6px 20px #000a;z-index:60;max-width:calc(100% - 20px);animation:in .3s}
+@keyframes in{from{transform:translateX(-110%)}to{transform:translateX(0)}}
+.toast .av{font-size:21px}
+.toast .vl{color:var(--ou);font-weight:900}
+.toast .il{display:block;font-size:9px;color:#8fc9a9}
+.modal{position:fixed;inset:0;background:#000b;display:flex;align-items:flex-end;justify-content:center;z-index:80;padding:0}
+.modal .box{background:#0a2c22;width:100%;max-width:520px;border-radius:18px 18px 0 0;padding:18px 16px 24px;max-height:88vh;overflow:auto;border-top:3px solid var(--ou)}
+.modal h2{font-size:16px;color:var(--ou);margin-bottom:11px}
+.x{position:sticky;top:0;float:right;background:#14402f;border:0;color:var(--tx);width:30px;height:30px;border-radius:50%;font-size:16px;cursor:pointer}
+.bt-g{display:grid;grid-template-columns:1fr 1fr;gap:16px;padding:22px 0 40px}
+.bt-g .btn{font-size:11.5px;padding:13px 6px}
+.chave{background:#123; border-radius:8px; padding:9px; font-family:monospace; font-size:12px; word-break:break-all; margin:8px 0}
+.prot{font-size:25px;font-weight:900;color:var(--ou);letter-spacing:1px;text-align:center;padding:8px}
+.selo{display:inline-block;font-size:10px;font-weight:900;padding:3px 9px;border-radius:20px}
+.selo.pend{background:#8a6a10;color:#ffe9a8}
+.selo.pago{background:#1a7a4e;color:#c6ffe2}
+.hist{font-size:12px;display:flex;flex-direction:column;gap:7px}
+.hist div{background:#0b3327;border-radius:8px;padding:8px}
+.hist b{color:var(--ou)}
+.hist small{color:#7fa892;display:block;font-size:10px;margin-top:2px}
+.turbo-on .topo{border-bottom-color:var(--rd)}
+.turbo-b{background:var(--rd);color:#fff;text-align:center;font-size:11px;font-weight:900;padding:5px}
+.turbo-on .hero h1{color:#ff7b6b}
+.foot{text-align:center;font-size:10px;color:#5f8f76;padding:20px 0 34px;line-height:1.6}
 </style>
 </head>
 <body>
 
-<!-- ================= LANDING ================= -->
-<div class="wrap hide" id="landing">
-  <div class="demo-notice">DEMONSTRAÇÃO · CRÉDITOS VIRTUAIS · SEM DINHEIRO REAL</div>
-  <div class="marca">JOGO DA <span>SORTE</span></div>
-  <div style="height:22px"></div>
+<div class="banner">🎆 DEMONSTRAÇÃO · CRÉDITOS VIRTUAIS · SEM DINHEIRO REAL</div>
+<div class="topo">
+  <div class="logo">🐯 JOGO DA SORTE</div>
+  <div class="saldo" id="saldoTopo">0,00 cr</div>
+</div>
 
-  <div class="selo">🎮 Jogo demonstrativo · créditos virtuais</div>
-  <h1 class="tit">Diversão para o final do ano</h1>
-  <div class="h10">🎁 GIRE E LEVE ATÉ 10 MIL CRÉDITOS</div>
-  <p class="sub">Explore os bichinhos, teste giros e multiplicadores e acompanhe os resultados da sua sessão. Todos os créditos são fictícios e gratuitos.</p>
+<!-- ===== TELA 1: ENTRADA ===== -->
+<div id="telaHome">
+<div class="wrap">
+  <div class="hero">
+    <div class="tigre-g">🐯</div>
+    <h1><span>DIVERSÃO PARA O FINAL DO ANO</span>GIRE E LEVE ATÉ 10 MIL CRÉDITOS</h1>
+  </div>
 
   <div class="promo">
-    <b>🔥 Comece com 20 créditos + 30 de bônus</b>
-    <p>Escolha 20 créditos e comece girando com 50 no saldo virtual. Nenhum pagamento é necessário.</p>
+    <b>ADICIONE 20 E JOGUE COM 50</b>
+    <small>+30 de bônus na hora · créditos gratuitos</small>
   </div>
 
-  <div class="box">
-    <h3>Como funciona</h3>
-    <div class="passo"><div class="pnum">1</div><p>Escolha um pacote gratuito de créditos.</p></div>
-    <div class="passo"><div class="pnum">2</div><p>Adicione os créditos virtuais diretamente ao saldo — com bônus.</p></div>
-    <div class="passo"><div class="pnum">3</div><p>Gire os bichinhos e acompanhe ganhos e perdas virtuais. Não há saque real.</p></div>
+  <div class="btn" style="cursor:default;background:#0c3b2c;color:#cdeed9;font-size:13px;text-align:center;font-weight:600;border:1px solid #1d6a4e;line-height:1.5">
+    Experimente os bichinhos e os multiplicadores.<br>
+    <b style="color:var(--ou)">Entre, simule uma recarga e comece a jogar.</b>
   </div>
 
-  <button class="btn btn-ouro" id="btnEntrar">ENTRAR E JOGAR AGORA</button>
-  <p class="aviso">Pode encerrar a sessão quando quiser. Demonstração destinada a maiores de 18 anos. Resultados aleatórios, sem valor monetário.</p>
-  <div class="final">Jogo da Sorte · créditos virtuais gratuitos<br>Sem pagamentos ou saques reais</div>
-</div>
-
-<!-- ================= DEPÓSITO ================= -->
-<div class="wrap hide" id="deposito">
-  <div class="demo-notice">DEMONSTRAÇÃO · CRÉDITOS VIRTUAIS · SEM DINHEIRO REAL</div>
-  <div class="telaTop">
-    <div class="marca">JOGO DA <span>SORTE</span></div>
-    <button class="btn btn-ghost" style="width:auto;padding:7px 11px" id="btnVoltarL">← Voltar</button>
+  <div class="passos">
+    <p data-n="1">Escolha o pacote e simule o <b>Pix</b> no checkout de teste.</p>
+    <p data-n="2">Confirme a recarga simulada. Nenhum dinheiro será cobrado.</p>
+    <p data-n="3">Gire os bichinhos e teste o fluxo de saque virtual ao atingir <b>100 créditos</b>.</p>
   </div>
 
-  <h2>Escolha seu pacote</h2>
-  <p class="dica">Escolha créditos para testar. A recarga é gratuita e inclui bônus.</p>
+  <button class="btn" onclick="irDeposito()">QUERO JOGAR AGORA →</button>
 
-  <div class="pacs">
-    <div class="pac" data-pac="20"><div class="v">20 cr</div><div class="b">+ 30 cr bônus</div></div>
-    <div class="pac" data-pac="50"><div class="v">50 cr</div><div class="b">+ 30 cr bônus</div></div>
-    <div class="pac" data-pac="100"><div class="v">100 cr</div><div class="b">+ 30 cr bônus</div></div>
-    <div class="pac" data-pac="200"><div class="v">200 cr</div><div class="b">+ 30 cr bônus</div></div>
-  </div>
-
-  <div class="dica" style="margin-bottom:8px">Quantas vezes?</div>
-  <div class="mult">
-    <button data-vezes="1" class="on">1x</button>
-    <button data-vezes="2">2x</button>
-    <button data-vezes="3">3x</button>
-  </div>
-
-  <div class="totalBox">
-    <div class="l">Créditos selecionados</div>
-    <div class="v" id="totalPg">—</div>
-    <div class="bonTs" id="bonTs"></div>
-  </div>
-
-  <button class="btn btn-verde" id="btnPagar" disabled>ESCOLHA UM PACOTE</button>
-
-  <div style="height:22px"></div>
-
-  <div class="box">
-    <h3>Código gratuito de teste</h3>
-    <input class="campo" id="campoCodigo" placeholder="TIGRE-DEMO" autocomplete="off" spellcheck="false">
-    <div id="msgCod"></div>
-    <button class="btn btn-ghost" style="margin-top:10px" id="btnLiberar">LIBERAR SALDO</button>
-    <span class="linkWpp" id="linkWpp">Use TIGRE-DEMO para liberar 50 créditos de teste.</span>
-  </div>
-
-  <div class="final">Créditos fictícios, gratuitos e sem valor monetário.</div>
-</div>
-
-<!-- ================= JOGO ================= -->
-<div class="wrap hide" id="jogo">
-  <div class="demo-notice">DEMONSTRAÇÃO · CRÉDITOS VIRTUAIS · SEM DINHEIRO REAL</div>
-  <div class="topo">
-    <div class="saldoBox">
-      <div class="l">Saldo virtual <span id="tagTurbo" class="turboTag hide">TURBO</span></div>
-      <div class="v" id="saldoTxt">0,00 cr</div>
-    </div>
-    <button class="btnSacar" id="btnSacar">RECARREGAR</button>
-  </div>
-
-  <div class="maquina" id="maquina">
-    <div class="barra">
-      <div class="t" id="titMaquina">Máquina de bichinhos</div>
-      <div class="t" style="color:var(--sub);letter-spacing:.04em" id="txtRtp">RTP 81%</div>
-    </div>
-    <div class="grid" id="grid"></div>
-    <div class="premioVivo" id="premioVivo"></div>
-  </div>
-
-  <div class="rodapeJogo">
-    <div class="apostaCtl">
-      <button id="menos">−</button>
-      <div class="val" id="apostaTxt">1,50 cr</div>
-      <button id="mais">+</button>
-    </div>
-    <button class="btnGirar" id="btnGirar">GIRAR</button>
-    <button class="btnAuto" id="btnAuto">AUTO</button>
+  <div class="aviso">
+    <b>⚠️ Leia antes:</b> jogo de sorte, resultado aleatório. O RTP de referência é <b>≈81%</b> — não é garantia de retorno, não é renda fixa nem investimento. Todos os créditos, pagamentos e saques são fictícios e não têm valor monetário.
   </div>
 
   <div class="secao">
-    <div class="secaoTit">
-      <span>Tabela de prêmios</span>
-      <div class="abTar"><button class="on" data-tab="normal">Normal</button><button data-tab="turbo">Turbo 500+</button></div>
-    </div>
-    <div class="tabPr" id="tabPr"></div>
+    <h3>Histórico de giros <span class="marca">sua sessão</span></h3>
+    <div class="venc" id="listaVenc"></div>
+  </div>
+
+  <div class="linha">
+    <button class="btn ghost" onclick="abrirPremios()">🏆 Tabela de prêmios</button>
+    <button class="btn ghost" onclick="abrirTutorial()">❓ Como funciona</button>
+  </div>
+
+  <div class="foot">
+    Nenhuma cobrança ou transferência real.<br>
+    Saldo fica neste navegador — não limpe o cache.<br>
+    Jogo demonstrativo com crédito virtual.
+  </div>
+</div>
+</div>
+
+<!-- ===== TELA 2: DEPÓSITO ===== -->
+<div id="telaDeposito" class="hide">
+<div class="wrap">
+  <h2 style="color:var(--ou);font-size:18px;margin:14px 0 4px">Escolha seu pacote</h2>
+  <p style="font-size:11.5px;color:#8fc9a9">Mínimo 20 créditos · a partir de 500 entra o MODO TURBO</p>
+
+  <div class="packs" id="packs"></div>
+
+  <label>Multiplicar quantidade</label>
+  <div class="mult" id="mults">
+    <button data-m="1" class="on">1x</button>
+    <button data-m="2">2x</button>
+    <button data-m="3">3x</button>
+  </div>
+
+  <div class="resumo">
+    Valor simulado <b id="vlTotal">20,00 cr</b><br>
+    <small style="color:#8fc9a9;font-size:11px" id="vlBonus">+ 30,00 cr de bônus · modo normal</small>
+  </div>
+
+  <button class="btn" id="btnPagar">IR PARA O CHECKOUT SIMULADO</button>
+
+  <div class="aviso">
+    O checkout de teste abre sem sair desta página. Nenhum Pix real será feito.</div>
+  <button class="btn ghost" onclick="voltarRecarga()">Voltar</button>
+</div>
+</div>
+
+<button class="hide" id="x"></button>
+
+
+
+<div id="telaJogo" class="hide">
+<div class="wrap">
+  <div id="seloTurbo" class="turbo-b hide">⚡ MODO TURBO ATIVO · PRÊMIOS MULTIPLICADOS</div>
+
+  <div class="grid" id="grid"></div>
+
+  <div class="apt">
+    <button onclick="altBet(-1)">−</button>
+    <input id="betV" value="1,50 cr" readonly>
+    <button onclick="altBet(1)">+</button>
+  </div>
+  <div class="aposta-l"><span>Valor por giro</span><span id="betSug"></span></div>
+
+  <button class="btn girar" id="btnGirar" onclick="girar()">🎰 GIRAR</button>
+
+  <div class="linha">
+    <button class="btn ghost" onclick="toggleAuto()" id="btnAuto">🔄 Auto</button>
+    <button class="btn ghost" onclick="abrirPremios()">🏆 Prêmios</button>
   </div>
 
   <div class="secao">
-    <div class="secaoTit"><span>Histórico desta sessão</span><span style="color:var(--verde);font-size:10px">● SIMULAÇÃO</span></div>
-    <div class="ganhadores" id="feed"></div>
+    <h3>Saldo virtual disponível</h3>
+    <p style="font-size:15px;font-weight:900;color:#7ef0b0;margin-bottom:9px" id="sacV">0,00 cr</p>
+    <button class="btn" id="btnSac" onclick="abrirSaque()">SIMULAR SAQUE</button>
+    <p style="font-size:10.5px;color:#7fa892;margin-top:8px;line-height:1.5">Saque virtual mínimo de 100 cr · sem transferência Pix</p>
   </div>
 
-  <div class="final">Multiplicadores sobre os créditos usados. Limite de 10.000 créditos por giro.<br>Sem dinheiro real, depósitos ou saques.</div>
+  <div class="linha">
+    <button class="btn ghost" onclick="abrirHist()">📄 Histórico de saques simulados</button>
+    <button class="btn ghost" onclick="irDeposito()">➕ Recarregar</button>
+  </div>
+
+  <div class="linha">
+    <button class="btn ghost" onclick="exportarCSV()">⬇️ Exportar CSV</button>
+  </div>
+
+  <div class="foot">
+    RTP de referência ≈81% (turbo ≈76%) · resultados aleatórios · não é garantia de retorno.<br>
+    Limite de 10 mil créditos por giro. Saldo salvo neste navegador.
+  </div>
+</div>
 </div>
 
-<div id="toasts"></div>
-<div id="modais"></div>
+<!-- MODAIS -->
+<div class="modal hide" id="mPremios">
+  <div class="box">
+    <button class="x" onclick="q('mPremios').classList.add('hide')">✕</button>
+    <h2>🏆 Tabela de prêmios</h2>
+    <p style="font-size:11px;color:#8fc9a9;margin-bottom:10px">Multiplicadores sobre o valor do giro. Casa a quantidade de bichinhos iguais.</p>
+    <table class="tab" id="tabelaP"></table>
+  </div>
+</div>
 
+<div class="modal hide" id="mSaque">
+  <div class="box">
+    <button class="x" onclick="q('mSaque').classList.add('hide')">✕</button>
+    <h2>Simular saque</h2>
+    <p style="font-size:11px;color:#8fc9a9" id="sMin"></p>
+    <div class="prot" id="sValor"></div>
+    <div class="aviso">Teste local. Nenhuma chave Pix ou informação pessoal é necessária.</div>
+    <button class="btn" id="btnPedir" style="margin-top:12px" onclick="pedirSaque()">CONFIRMAR SAQUE VIRTUAL</button>
+    <p style="font-size:10.5px;color:#7fa892;margin-top:10px;line-height:1.5">O registro será apenas local. Não haverá pagamento real.</p>
+  </div>
+</div>
+
+<div class="modal hide" id="mProtocolo">
+  <div class="box">
+    <h2>✅ Simulação concluída</h2>
+    <div class="prot" id="pProto"></div>
+    <p style="font-size:11px;color:#8fc9a9;text-align:center">Protocolo do pedido</p>
+    <p style="font-size:13px;text-align:center;margin:10px 0">Valor: <b style="color:var(--ou)" id="pValor"></b></p>
+    <p style="font-size:11.5px;line-height:1.6;color:#c3e6d2;text-align:center">Protocolo de demonstração, sem transferência de dinheiro.</p>
+    
+    <button class="btn ghost" style="margin-top:8px" onclick="fecharProto()">Fechar</button>
+  </div>
+</div>
+
+<div class="modal hide" id="mHist">
+  <div class="box">
+    <button class="x" onclick="q('mHist').classList.add('hide')">✕</button>
+    <h2>📄 Histórico de saques simulados</h2>
+    <div id="hLista"></div>
+  </div>
+</div>
+
+
+<div class="modal hide" id="mCheckout">
+<div class="box"><button class="x" onclick="q('mCheckout').classList.add('hide')">✕</button>
+<h2>Checkout · simulação</h2>
+<div class="aviso">DEMONSTRAÇÃO. Nenhum pagamento, QR code ou chave Pix real será utilizado.</div>
+<div class="resumo"><div>Pacote selecionado</div><b id="cValor"></b><div id="cBonus"></div></div>
+<div class="secao"><h3>Forma de pagamento simulada</h3><p>Pix — teste gratuito, sem cobrança.</p></div>
+<button class="btn" id="cConfirm" onclick="confirmarRecarga()">CONFIRMAR PAGAMENTO SIMULADO</button>
+<button class="btn ghost" style="margin-top:8px" onclick="q('mCheckout').classList.add('hide')">Voltar</button>
+</div></div>
 <script>
+
 "use strict";
-
-/* ================= CONFIG ================= */
-const CONFIG = {
-
-  teto: 10000,
-  apostaMin: 1.5,
-  apostaMax: 10
-};
-
-/* ================= SÍMBOLOS ================= */
-const SYM = [
-  {e:"🐯",n:"Tigre",    p:18,  pay:{3:20,  4:90,  5:400, 6:2000}},
-  {e:"🐊",n:"Jacaré",   p:22,  pay:{4:12,  5:60,  6:300}},
-  {e:"🐼",n:"Panda",    p:26,  pay:{4:9,   5:45,  6:220}},
-  {e:"🦉",n:"Coruja",   p:30,  pay:{4:7,   5:32,  6:150}},
-  {e:"🐸",n:"Sapo",     p:36,  pay:{4:5.5, 5:24,  6:110}},
-  {e:"🐵",n:"Macaco",   p:42,  pay:{4:4.5, 5:18,  6:85}},
-  {e:"🐰",n:"Coelho",   p:48,  pay:{4:3.5, 5:14,  6:65}},
-  {e:"🐷",n:"Porco",    p:56,  pay:{4:3,   5:11,  6:50}},
-  {e:"🐔",n:"Galinha",  p:64,  pay:{4:2.5, 5:9,   6:40}},
-  {e:"🐶",n:"Cachorro", p:72,  pay:{4:2,   5:7,   6:32}},
-  {e:"🐱",n:"Gato",     p:80,  pay:{4:1.8, 5:6,   6:28}},
-  {e:"🐭",n:"Rato",     p:90,  pay:{4:1.5, 5:5,   6:24}},
-  {e:"🐟",n:"Peixe",    p:96,  pay:{4:1.3, 5:4.5, 6:20}},
-  {e:"🐦",n:"Pássaro",  p:100, pay:{4:1.2, 5:4,   6:18}},
-  {e:"🐢",n:"Tartaruga",p:112, pay:{4:1.1, 5:3.5, 6:16}},
-  {e:"🐍",n:"Cobra",    p:108, pay:{4:1,   5:3.2, 6:15}}
+const q=id=>document.getElementById(id), fmt=v=>Number(v).toFixed(2).replace(".",",")+" cr";
+const PACKS=[20,50,100,200], BONUS={normal:30,turbo:150}, TURBO_MIN=500, CAP=10000, RTP={normal:.81,turbo:.76}, BETS=[1.5,2,3,5,10];
+const LS="jds_demo_green_v2";
+let st={saldo:0,bet:1.5,turbo:false,compras:[],saques:[],giros:[]}, packSel=20,multSel=1, pending=null, girando=false,auto=false,timerAuto=null;
+const SIMB = [
+  {k:"tiger",  e:"🐯", n:"Tigre",     w:2,  normal:{2:6,3:120,4:2000}, turbo:{2:20,3:400,4:3000}},
+  {k:"frog",   e:"🐸", n:"Sapo",      w:5,  normal:{3:4,4:30,5:250},   turbo:{3:12,4:80,5:600}},
+  {k:"panda",  e:"🐼", n:"Panda",     w:6,  normal:{3:3,4:20,5:150},   turbo:{3:10,4:60,5:400}},
+  {k:"gator",  e:"🐊", n:"Jacaré",    w:7,  normal:{4:12,5:90},        turbo:{4:30,5:200}},
+  {k:"owl",    e:"🦉", n:"Coruja",    w:8,  normal:{4:8,5:50},         turbo:{4:20,5:120}},
+  {k:"monkey", e:"🐵", n:"Macaco",    w:9,  normal:{4:6,5:30},         turbo:{4:15,5:80}},
+  {k:"rabbit", e:"🐰", n:"Coelho",    w:11, normal:{4:4,5:18},         turbo:{4:10,5:50}},
+  {k:"hen",    e:"🐔", n:"Galinha",   w:12, normal:{5:8,6:35},         turbo:{5:20,6:90}},
+  {k:"fish",   e:"🐟", n:"Peixe",     w:13, normal:{5:6,6:22},         turbo:{5:15,6:60}},
+  {k:"duck",   e:"🦆", n:"Pato",      w:15, normal:{5:4,6:14},         turbo:{5:10,6:40}},
+  {k:"pig",    e:"🐷", n:"Porco",     w:16, normal:{6:10},              turbo:{6:25}},
+  {k:"cow",    e:"🐮", n:"Vaca",      w:18, normal:{6:6},               turbo:{6:15}}
 ];
-
-/* ================= ESTADO ================= */
-const ST = {saldo:0, aposta:1.5, turbo:false, girando:false, auto:false, pac:null, vezes:1};
-const TELAS = ["landing","deposito","jogo"];
-const $ = id => document.getElementById(id);
-
-let TAB = null;
-let acumulado = [], somaPeso = 0;
-
-/* ================= CALIBRAGEM ================= */
-function montarTabela(turbo){
-  const base = SYM.map(s => {
-    const pay = {};
-    for (const k in s.pay) pay[k] = s.pay[k] * (turbo ? 12 : 1);
-    return {e:s.e, n:s.n, p:s.p, pay:pay, rtp:0};
-  });
-  const acc = [];
-  let tot = 0;
-  base.forEach(s => { tot += s.p; acc.push(tot); });
-  const alvo = turbo ? 0.795 : 0.885;
-  const N = 14000;
+const WPESO = SIMB.reduce((a,s)=>a+s.w,0);
+const mults = { normal: {}, turbo: {} };
+/* ================= CALIBRAÇÃO ================= */
+function pick(){
+  let r = Math.random()*WPESO;
+  for(const s of SIMB){ r -= s.w; if(r<=0) return s; }
+  return SIMB[SIMB.length-1];
+}
+function multDe(counts, modo, escala){
+  let best = 0;
+  for(const s of SIMB){
+    const c = counts[s.k]; if(!c) continue;
+    const t = s[modo];
+    let m = 0;
+    for(const k in t){ if(c >= +k && t[k] > m) m = t[k]; }
+    if(m > 0){ const fm = m * escala; if(fm > best) best = fm; }
+  }
+  return best;
+}
+function simularMedia(modo, escala, n){
   let soma = 0;
-  for (let i = 0; i < N; i++) soma += valorGiro(base, acc, tot);
-  const escala = alvo / (soma / N);
-  base.forEach(s => {
-    for (const k in s.pay){
-      s.pay[k] = s.pay[k] * escala;
-      s.rtp += (s.p / 1000) * s.pay[k];
-    }
-  });
-  return base;
+  for(let i=0;i<n;i++){
+    const counts = {};
+    for(let c=0;c<18;c++){ const s = pick(); counts[s.k] = (counts[s.k]||0)+1; }
+    soma += Math.min(multDe(counts, modo, escala), CAP);
+  }
+  return soma/n;
 }
-
-function sortear(tab, acc, tot){
-  const r = Math.random() * tot;
-  for (let i = 0; i < acc.length; i++) if (r < acc[i]) return i;
-  return tab.length - 1;
-}
-
-function valorGiro(tab, acc, tot){
-  const cont = new Array(tab.length).fill(0);
-  for (let i = 0; i < 18; i++) cont[sortear(tab, acc, tot)]++;
-  let v = 0;
-  for (let i = 0; i < tab.length; i++) if (cont[i] >= 3 && tab[i].pay[cont[i]] !== undefined) v += tab[i].pay[cont[i]];
-  return v;
-}
-
-/* ================= UTIL ================= */
-const brl = n => n.toFixed(2).replace(".", ",") + " cr";
-const brlInteiro = n => Math.round(n).toLocaleString("pt-BR") + " cr";
-
-/* ================= PERSISTÊNCIA ================= */
-function salvar(){
-  try { localStorage.setItem("jds_demo_v1", JSON.stringify({s:ST.saldo, t:ST.turbo, ap:ST.aposta})); } catch(e){}
-}
-function carregar(){
-  try {
-    const d = JSON.parse(localStorage.getItem("jds_demo_v1") || "null");
-    if (d && d.s > 0){
-      ST.saldo = d.s; ST.turbo = !!d.t; ST.aposta = d.ap || 1.5;
-      return true;
-    }
-  } catch(e){}
-  return false;
-}
-
-function tela(nome){
-  TELAS.forEach(t => $(t).classList.add("hide"));
-  $(nome).classList.remove("hide");
-  window.scrollTo(0,0);
-}
-
-/* ================= RENDER ================= */
-function renderSaldo(){
-  $("saldoTxt").textContent = brl(ST.saldo);
-  $("tagTurbo").classList.toggle("hide", !ST.turbo);
-  $("maquina").classList.toggle("turbo", ST.turbo);
-  $("titMaquina").textContent = ST.turbo ? "MODO TURBO" : "Máquina de bichinhos";
-  $("titMaquina").classList.toggle("verm", ST.turbo);
-  $("txtRtp").textContent = "RTP " + (ST.turbo ? "79,5%" : "88,5%");
-  $("apostaTxt").textContent = brl(ST.aposta);
-  $("btnSacar").textContent = "RECARREGAR";
-}
-
-function renderGrid(){
-  const g = $("grid");
-  g.innerHTML = "";
-  for (let i = 0; i < 18; i++){
-    const d = document.createElement("div");
-    d.className = "casa";
-    d.textContent = "❔";
-    g.appendChild(d);
+function calibrar(modo, alvo){
+  let esc = 1;
+  for(let i=0;i<3;i++){
+    const m = simularMedia(modo, esc, 3500);
+    if(m <= 0) break;
+    esc = Math.max(0.005, Math.min(60, esc * (alvo/m)));
+  }
+  mults[modo] = {};
+  for(const s of SIMB){
+    mults[modo][s.k] = {};
+    for(const k in s[modo]) mults[modo][s.k][k] = +(s[modo][k] * esc).toFixed(2);
   }
 }
 
-function renderTabela(aba){
-  const tab = aba === "turbo" ? TAB.turbo : TAB.normal;
-  $("tabPr").innerHTML = tab.map(s => {
-    const p = [];
-    if (s.pay[3] !== undefined) p.push('<span class="pill t3">3× ' + s.pay[3].toFixed(1).replace(".", ",") + '</span>');
-    p.push('<span class="pill v">4× ' + s.pay[4].toFixed(1).replace(".", ",") + '</span>');
-    p.push('<span class="pill v">5× ' + s.pay[5].toFixed(1).replace(".", ",") + '</span>');
-    p.push('<span class="pill">6× ' + s.pay[6].toFixed(0) + '</span>');
-    return '<div class="linPr"><span class="ic">' + s.e + '</span><span class="nm">' + s.n + '</span><span class="mm">' + p.join("") + '</span></div>';
-  }).join("");
-  document.querySelectorAll(".abTar button").forEach(b => b.classList.toggle("on", b.dataset.tab === aba));
-}
-
-/* ================= HISTÓRICO LOCAL ================= */
-function addFeed(ganho, custo){
-  const f = $("feed");
-  const net = Math.round((ganho-custo)*100)/100;
-  const d = document.createElement("div");
-  d.className = "linG";
-  d.innerHTML = '<div class="av">'+(net >= 0 ? '🐯' : '🐼')+'</div><div class="inf"><div class="no">Seu giro</div><div class="ci">Resultado virtual · '+new Date().toLocaleTimeString("pt-BR")+'</div></div><div class="vl '+(net<0?'loss':'')+'">'+(net>0?'+':'')+brl(net)+'</div>';
-  if(!f.children.length) f.textContent="";
-  f.prepend(d);
-  while(f.children.length>7) f.lastChild.remove();
-}
-/* ================= CÓDIGOS ================= */
-function adicionarCreditos(valor){
-  if(ST.girando) return;
-  const turbo=valor>=500;
-  ST.saldo+=valor+(turbo?150:30);
-  if(turbo) ST.turbo=true;
-  salvar();
-  entrarJogo();
-}
-function liberarCodigo(){
-  const msg=$("msgCod");
-  if($("campoCodigo").value.trim().toUpperCase()!=="TIGRE-DEMO"){
-    msg.className="erro"; msg.textContent="Use o código gratuito TIGRE-DEMO.";return;
-  }
-  $("campoCodigo").value="";msg.textContent="";
-  adicionarCreditos(20);
-}
-function entrarJogo(){
-  renderSaldo();
-  tela("jogo");
-  if (!$("feed").children.length) $("feed").textContent="Seus resultados aparecem após o primeiro giro.";
-}
-
-/* ================= GIRO ================= */
-function girar(){
-  if (ST.girando) return;
-  if (ST.saldo < ST.aposta){
-    ST.auto=false; $("btnAuto").classList.remove("on");
-    alert("Saldo insuficiente para apostar " + brl(ST.aposta) + ". Recarregue para continuar.");
-    return;
-  }
-
-  ST.girando = true;
-  ST.saldo -= ST.aposta;
-  renderSaldo();
-  salvar();
-
-  const tab = ST.turbo ? TAB.turbo : TAB.normal;
-  const acc = acumulado[ST.turbo ? 1 : 0];
-  const tot = somaPeso;
-  const casas = $("grid").children;
-
-  casas && Array.from(casas).forEach(c => { c.className = "casa girando"; });
-
-  const final = [];
-  const cont = new Array(tab.length).fill(0);
-  for (let i = 0; i < 18; i++){
-    const idx = sortear(tab, acc, tot);
-    cont[idx]++;
-    final.push(idx);
-  }
-
-  let tiques = 0;
-  const timer = setInterval(() => {
-    for (let i = 0; i < 18; i++){
-      const c = casas[i];
-      if (c) c.textContent = tab[Math.floor(Math.random() * tab.length)].e;
-    }
-    if (++tiques > 9) clearInterval(timer);
-  }, 55);
-
-  setTimeout(() => {
-    clearInterval(timer);
-
-    let ganho = 0;
-    const vencedores = {};
-    for (let i = 0; i < tab.length; i++){
-      if (cont[i] >= 3 && tab[i].pay[cont[i]] !== undefined){
-        ganho += tab[i].pay[cont[i]] * ST.aposta;
-        vencedores[i] = true;
-      }
-    }
-    if (ganho > CONFIG.teto) ganho = CONFIG.teto;
-    ganho = Math.round(ganho * 100) / 100;
-
-    for (let i = 0; i < 18; i++){
-      const c = casas[i];
-      if (!c) continue;
-      c.className = "casa";
-      c.textContent = tab[final[i]].e;
-      if (vencedores[final[i]]) c.classList.add("win");
-    }
-
-    if (ganho > 0){
-      ST.saldo += ganho;
-      mostrarPremio(ganho);
-    }
-
-    addFeed(ganho, ST.aposta);
-    renderSaldo();
-    salvar();
-    ST.girando = false;
-
-    if (ST.auto) setTimeout(() => { if (ST.auto) girar(); }, 850);
-  }, 620);
-}
-
-function mostrarPremio(v){
-  const el = $("premioVivo");
-  el.textContent = "+" + brl(v);
-  el.classList.remove("on");
-  void el.offsetWidth;
-  el.classList.add("on");
-}
-
-/* ================= RECARGA VIRTUAL ================= */
-function abrirSaque(){
-  if(ST.girando) return;
-  ST.auto=false; $("btnAuto").classList.remove("on");
-  telaDeposito();
-}
-/* ================= MODAIS ================= */
-function modal(html){
-  const o = document.createElement("div");
-  o.className = "telaCheia";
-  o.innerHTML = '<div class="painel" style="position:relative"><button class="xTopo" onclick="fecharModal()">×</button>' + html + '</div>';
-  o.onclick = e => { if (e.target === o) fecharModal(); };
-  $("modais").appendChild(o);
-}
-
-function fecharModal(){ $("modais").innerHTML = ""; }
-
-function telaDeposito(){ tela("deposito"); renderSelecao(); }
-
-/* ================= SELEÇÃO DE PACOTE ================= */
-function renderSelecao(){
-  document.querySelectorAll(".pac").forEach(p => p.classList.toggle("on", +p.dataset.pac === ST.pac));
-  document.querySelectorAll(".mult button").forEach(b => b.classList.toggle("on", +b.dataset.vezes === ST.vezes));
-  const total = (ST.pac || 0) * ST.vezes;
-  $("totalPg").textContent = total ? brl(total) : "—";
-  $("bonTs").textContent = total ? (total >= 500 ? "+ 150 cr de bônus · MODO TURBO" : "+ 30 cr de bônus") : "";
-  $("btnPagar").disabled = !total;
-  $("btnPagar").textContent = total ? "ADICIONAR " + brl(total) + " GRÁTIS" : "ESCOLHA UM PACOTE";
-}
-
-/* ================= EVENTOS ================= */
-$("btnEntrar").onclick = () => { telaDeposito(); };
-$("btnVoltarL").onclick = () => tela("landing");
-
-document.querySelectorAll(".pac").forEach(p => {
-  p.onclick = () => { ST.pac = +p.dataset.pac; renderSelecao(); };
-});
-document.querySelectorAll(".mult button").forEach(b => {
-  b.onclick = () => { ST.vezes = +b.dataset.vezes; renderSelecao(); };
-});
-
-$("btnPagar").onclick=()=>{
-  if(ST.pac) adicionarCreditos(ST.pac*ST.vezes);
-};
-
-$("btnLiberar").onclick = liberarCodigo;
-$("campoCodigo").addEventListener("keydown", e => { if (e.key === "Enter") liberarCodigo(); });
-
-$("menos").onclick = () => { if(ST.girando) return; ST.aposta = Math.max(CONFIG.apostaMin, ST.aposta - 0.5); renderSaldo(); salvar(); };
-$("mais").onclick = () => { if(ST.girando) return; ST.aposta = Math.min(CONFIG.apostaMax, ST.aposta + 0.5); renderSaldo(); salvar(); };
-$("btnGirar").onclick = girar;
-$("btnAuto").onclick = () => {
-  ST.auto = !ST.auto;
-  $("btnAuto").classList.toggle("on", ST.auto);
-  if (ST.auto && !ST.girando) girar();
-};
-$("btnSacar").onclick = abrirSaque;
-
-document.querySelectorAll(".abTar button").forEach(b => {
-  b.onclick = () => renderTabela(b.dataset.tab);
-});
-
-/* ================= INICIALIZAÇÃO ================= */
-function init(){
-  TAB = {normal: montarTabela(false), turbo: montarTabela(true)};
-  acumulado = [TAB.normal, TAB.turbo].map(t => {
-    let soma = 0;
-    return t.map(s => (soma += s.p));
-  });
-  somaPeso = acumulado[0][acumulado[0].length-1];
-
-  renderGrid();
-  renderTabela("normal");
-  renderSaldo();
 
 
 
-  if (carregar()){ renderSaldo(); entrarJogo(); }
-  else tela("landing");
-
-
-}
-
+function save(){try{localStorage.setItem(LS,JSON.stringify(st));}catch{}}
+function load(){try{const d=JSON.parse(localStorage.getItem(LS)||"null");if(d&&Number.isFinite(d.saldo)&&d.saldo>=0){st={...st,...d};if(!BETS.includes(st.bet))st.bet=1.5;}}catch{}}
+function modo(){return (st.turbo||st.saldo>=TURBO_MIN)?"turbo":"normal";}
+function toast(msg){const d=document.createElement("div");d.className="toast";d.textContent=msg;document.body.appendChild(d);setTimeout(()=>d.remove(),3200);}
+function pintarInfo(){q("saldoTopo").textContent=fmt(st.saldo);q("betV").value=fmt(st.bet);q("sacV").textContent=fmt(st.saldo);q("seloTurbo").classList.toggle("hide",modo()!=="turbo");document.body.classList.toggle("turbo-on",modo()==="turbo");q("btnSac").disabled=st.saldo<100||girando;q("btnGirar").disabled=girando;}
+function tela(id){["telaHome","telaDeposito","telaJogo"].forEach(x=>q(x).classList.toggle("hide",x!==id));pintarInfo();window.scrollTo(0,0);}
+function stopAuto(){auto=false;clearTimeout(timerAuto);q("btnAuto").style.background="";q("btnAuto").style.color="";}
+function irDeposito(){if(girando)return;stopAuto();packSel=20;multSel=1;pending=null;montarPacks();calcTotal();tela("telaDeposito");}
+function voltarRecarga(){tela(st.compras.length?"telaJogo":"telaHome");}
+function montarPacks(){const c=q("packs");c.innerHTML="";for(const v of PACKS){const b=document.createElement("button");b.type="button";b.className="pack"+(v===packSel?" on":"");b.innerHTML="<b>"+v+" cr</b><small>+30 cr de bônus</small>";b.onclick=()=>{packSel=v;montarPacks();calcTotal();};c.appendChild(b);}}
+function calcTotal(){let t=packSel*multSel;let bonus=t>=TURBO_MIN?150:30;q("vlTotal").textContent=fmt(t);q("vlBonus").textContent="+"+fmt(bonus)+" de bônus"+(t>=TURBO_MIN?" · MODO TURBO":"");document.querySelectorAll("#mults button").forEach(b=>b.classList.toggle("on",+b.dataset.m===multSel));}
+function abrirCheckout(){if(girando)return;let t=packSel*multSel;pending={valor:t,bonus:t>=TURBO_MIN?150:30};q("cValor").textContent=fmt(t);q("cBonus").textContent="+"+fmt(pending.bonus)+" de bônus";q("mCheckout").classList.remove("hide");}
+function confirmarRecarga(){if(!pending)return;const p=pending;pending=null;st.saldo+=p.valor+p.bonus;if(p.valor>=TURBO_MIN)st.turbo=true;st.compras.push({...p,data:new Date().toISOString()});save();q("mCheckout").classList.add("hide");tela("telaJogo");toast("Recarga simulada: +"+fmt(p.valor+p.bonus));}
+function montarGrid(){const grid=q("grid");grid.innerHTML="";for(let i=0;i<18;i++){let d=document.createElement("div");d.className="cel";d.textContent="🐾";grid.appendChild(d);}}
+function montarVenc(){const c=q("listaVenc");c.innerHTML="";if(!st.giros.length){c.textContent="Seus resultados virtuais aparecerão aqui após o primeiro giro.";return;}for(const g of st.giros.slice(-12).reverse()){let d=document.createElement("div");const v=g.liquido;d.innerHTML='<span class="av">'+(v>=0?"🐯":"🐼")+'</span><span class="nm">Seu giro</span><span class="vl" style="color:'+(v<0?"#ff8d8d":"#7ef0b0")+'">'+(v>=0?"+":"")+fmt(v)+'</span>';c.appendChild(d);}}
+function altBet(d){if(girando)return;const i=BETS.indexOf(st.bet);st.bet=BETS[Math.max(0,Math.min(BETS.length-1,i+d))];save();pintarInfo();}
+async function girar(){if(girando)return;if(st.saldo<st.bet){stopAuto();toast("Saldo insuficiente. Recarregue gratuitamente.");return;}girando=true;const m=modo(),bet=st.bet;st.saldo-=bet;pintarInfo();const cels=[...q("grid").children];for(const c of cels)c.classList.remove("win");for(let r=0;r<8;r++){for(const c of cels){c.textContent=pick().e;c.classList.add("girando");}await new Promise(resolve=>setTimeout(resolve,70));}let counts={};for(const c of cels){const symbol=pick();c.textContent=symbol.e;c.classList.remove("girando");counts[symbol.k]=(counts[symbol.k]||0)+1;}let best=0,win=null;for(const symbol of SIMB){let n=counts[symbol.k]||0;for(const k in mults[m][symbol.k]){let v=mults[m][symbol.k][k];if(n>=+k&&v>best){best=v;win=symbol;}}}const prize=Math.round(Math.min(bet*best,CAP)*100)/100;st.saldo=Math.round((st.saldo+prize)*100)/100;if(win){for(const c of cels)if(c.textContent===win.e)c.classList.add("win");}st.giros.push({liquido:Math.round((prize-bet)*100)/100,valor:prize,data:new Date().toISOString()});st.giros=st.giros.slice(-100);save();girando=false;pintarInfo();montarVenc();toast(prize?"Prêmio virtual: "+fmt(prize):"Giro sem prêmio: "+fmt(-bet));if(auto)timerAuto=setTimeout(girar,900);}
+function toggleAuto(){if(auto){stopAuto();return;}auto=true;q("btnAuto").style.background="#f4c33b";q("btnAuto").style.color="#2a1c00";if(!girando)girar();}
+function abrirSaque(){if(girando)return;stopAuto();q("sValor").textContent=fmt(st.saldo);q("sMin").textContent=st.saldo>=100?"Valor disponível para simulação":"Mínimo de 100 créditos";q("btnPedir").disabled=st.saldo<100;q("mSaque").classList.remove("hide");}
+function pedirSaque(){if(st.saldo<100||girando)return;const p={proto:"DEMO-"+Math.random().toString(36).slice(2,8).toUpperCase(),valor:st.saldo,data:new Date().toISOString()};st.saques.push(p);st.saldo=0;save();pintarInfo();q("mSaque").classList.add("hide");q("pProto").textContent=p.proto;q("pValor").textContent=fmt(p.valor);q("mProtocolo").classList.remove("hide");}
+function fecharProto(){q("mProtocolo").classList.add("hide");}
+function abrirHist(){const c=q("hLista");c.className="hist";c.innerHTML="";if(!st.saques.length)c.textContent="Nenhuma simulação de saque.";for(const p of st.saques.slice().reverse()){const d=document.createElement("div");d.textContent=p.proto+" · "+fmt(p.valor)+" · SIMULADO";c.appendChild(d);}q("mHist").classList.remove("hide");}
+function exportarCSV(){if(!st.saques.length){toast("Nenhum saque simulado para exportar.");return;}const rows=["protocolo;creditos;data;status",...st.saques.map(p=>[p.proto,p.valor,p.data,"simulado"].join(";"))];const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([rows.join("\n")],{type:"text/csv"}));a.download="saques-simulados.csv";a.click();URL.revokeObjectURL(a.href);}
+function abrirPremios(){const b=q("mPremios");b.querySelector("h2").textContent="🏆 Tabela de prêmios virtuais";b.querySelector("p").textContent="Multiplicadores sobre créditos virtuais. Resultados aleatórios.";q("tabelaP").innerHTML=SIMB.map(s=>"<tr><td class='em'>"+s.e+"</td><td>"+s.n+"</td><td class='mult-p'>"+Object.entries(mults[modo()][s.k]).map(([k,v])=>k+"+ → "+v.toFixed(2)+"x").join(" · ")+"</td></tr>").join("");b.classList.remove("hide");}
+function abrirTutorial(){const b=q("mPremios");b.querySelector("h2").textContent="❓ Como funciona";b.querySelector("p").textContent="";q("tabelaP").innerHTML="<tr><td>1. Escolha um pacote de créditos gratuitos.<br>2. Confirme no checkout simulado.<br>3. Gire os bichinhos com o saldo virtual.<br>4. Teste a tela de saque simulado a partir de 100 créditos.<br>Nenhum dinheiro real é movimentado.</td></tr>";b.classList.remove("hide");}
+function init(){load();calibrar("normal",RTP.normal);calibrar("turbo",RTP.turbo);montarGrid();montarPacks();calcTotal();montarVenc();q("btnPagar").onclick=abrirCheckout;document.querySelectorAll("#mults button").forEach(b=>b.onclick=()=>{multSel=+b.dataset.m;calcTotal();});tela(st.compras.length?"telaJogo":"telaHome");}
 init();
+
 </script>
 </body>
 </html>
